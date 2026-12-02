@@ -4,15 +4,15 @@ import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
 import interpreter.model.exp.IExp;
-import interpreter.model.type.IType;
-import interpreter.model.type.RefType;
 import interpreter.model.value.IValue;
 import interpreter.model.value.RefValue;
+
+import java.util.Optional;
 
 public record WriteHeapStmt(String varName, IExp exp) implements IStmt {
 
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         if (!state.getSymTable().isDefined(varName)) {
             throw new StatementException("Variable " + varName + " not defined");
         }
@@ -26,7 +26,7 @@ public record WriteHeapStmt(String varName, IExp exp) implements IStmt {
             throw new StatementException("New value provided is not of the reference's type");
         }
         state.getHeap().update(value.address(), newValue);
-        return state;
+        return Optional.empty();
     }
 
     @Override

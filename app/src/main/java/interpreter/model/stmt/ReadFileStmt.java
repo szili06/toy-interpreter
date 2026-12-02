@@ -10,12 +10,12 @@ import interpreter.model.value.StringValue;
 
 import java.io.BufferedReader;
 import java.io.IOException;
-import java.util.Objects;
+import java.util.Optional;
 
 public record ReadFileStmt(IExp exp, String varName) implements IStmt {
 
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         try {
             IValue fileName = exp.eval(state.getSymTable(), state.getHeap());
             if (!(fileName instanceof StringValue)) {
@@ -38,7 +38,7 @@ public record ReadFileStmt(IExp exp, String varName) implements IStmt {
 
             if(line == null) {
                 state.getSymTable().update(varName, new IntValue(0));
-                return state;
+                return Optional.empty();
             }
 
             IntValue val = new IntValue(Integer.parseInt(line.strip()));
@@ -50,7 +50,7 @@ public record ReadFileStmt(IExp exp, String varName) implements IStmt {
             throw new StatementException("reading from file didn't return integer");
         }
 
-        return state;
+        return Optional.empty();
     }
 
     @Override
