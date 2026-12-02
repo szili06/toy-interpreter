@@ -49,7 +49,7 @@ class WhileStmtTest {
     }
 
     @Test
-    void testMultipleWorks() throws MyException {
+    void testMultipleWorks() throws MyException, InterruptedException {
         VarDeclStmt varDeclStmt = new VarDeclStmt("a", new IntType());
         WhileStmt stmt = new WhileStmt(
                 new RelationalExp(

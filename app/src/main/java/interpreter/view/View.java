@@ -44,14 +44,8 @@ public class View {
                     break;
                 }
                 try {
-                    try {
-                        controller.resetProg();
-                    } catch (MyException e) {
-                        IO.println("Error on resetting program to original state: " + e);
-                        break;
-                    }
                     controller.allStep();
-                } catch (MyException e) {
+                } catch (MyException | InterruptedException e) {
                     IO.println("Error on running program: " + e);
                     break;
                 }

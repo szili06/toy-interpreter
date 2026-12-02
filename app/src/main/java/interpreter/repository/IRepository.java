@@ -4,9 +4,10 @@ import interpreter.exceptions.ADTException;
 import interpreter.exceptions.MyException;
 import interpreter.model.PrgState;
 
-public interface IRepository {
-    PrgState getCrtPrg() throws ADTException;
+import java.util.List;
 
-    void logPrgStateExec() throws MyException;
-    void resetCrtPrg() throws ADTException;
+public interface IRepository {
+    List<PrgState> getPrgList();
+    void setPrgList(List<PrgState> prgList);
+    void logPrgStateExec(PrgState state) throws MyException;
 }

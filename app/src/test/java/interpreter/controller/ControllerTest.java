@@ -34,7 +34,7 @@ class ControllerTest {
     @TempDir
     Path dir;
 
-    private PrgState run(IStmt program) throws MyException {
+    private PrgState run(IStmt program) throws MyException, InterruptedException {
         PrgState state = PrgState.of(program);
         var repo = new Repository(state, dir.resolve("log.txt").toString());
         new Controller(repo, false).allStep();
@@ -66,22 +66,13 @@ class ControllerTest {
     }
 
     @Test
-    void TestProgFourOnEmpty() throws MyException, IOException {
+    void TestProgFourOnEmpty() throws MyException, IOException, InterruptedException {
         Path in = dir.resolve("test.in");
         Files.writeString(in, "");
         PrgState s = run(Examples.fileExample(in.toString()));
         assertEquals(new IntValue(0), s.getOut().get(0));
         assertEquals(new IntValue(0), s.getOut().get(1));
         assertTrue(s.getFileTable().toMap().isEmpty());
-    }
-
-    @Test
-    void TestStepOneOnEmptyThrows() {
-        var state = PrgState.of(new PrintStmt(new ValueExp(new IntValue(1))));
-        var repo = new Repository(state, "log0.txt");
-        var controller = new Controller(repo, false);
-        var emptyState = assertDoesNotThrow(() -> controller.oneStep(state));
-        assertThrows(StatementException.class, () -> controller.oneStep(emptyState));
     }
 
     @Test
