@@ -12,30 +12,30 @@ public class MyDictionary<K, V> implements IDictionary<K,V> {
         map = new HashMap<>();
     }
     @Override
-    public boolean isDefined(K key) {
+    public synchronized boolean isDefined(K key) {
         return map.containsKey(key);
     }
 
     @Override
-    public V lookup(K key) throws MyException {
+    public synchronized V lookup(K key) throws MyException {
         if(!map.containsKey(key)) throw new ADTException("key is not in dictionary");
         return map.get(key);
     }
 
     @Override
-    public void put(K key, V val) throws MyException {
+    public synchronized void put(K key, V val) throws MyException {
         if(map.containsKey(key)) throw new ADTException("dictionary already contains key");
         map.put(key, val);
     }
 
     @Override
-    public void update(K key, V val) throws MyException {
+    public synchronized void update(K key, V val) throws MyException {
         if(!map.containsKey(key)) throw new ADTException("dictionary doesn't contain key");
         map.replace(key, val);
     }
 
     @Override
-    public void remove(K key) throws ADTException {
+    public synchronized void remove(K key) throws ADTException {
         if(!map.containsKey(key)) {
             throw new ADTException("dictionary doesn't contain key");
         }
@@ -43,7 +43,7 @@ public class MyDictionary<K, V> implements IDictionary<K,V> {
     }
 
     @Override
-    public Map<K, V> toMap() {
+    public synchronized Map<K, V> toMap() {
         return Map.copyOf(map);
     }
 

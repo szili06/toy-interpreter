@@ -11,23 +11,23 @@ public class MyList<T> implements IList<T> {
         list = new ArrayList<>();
     }
     @Override
-    public void add(T val) {
+    public synchronized void add(T val) {
         list.add(val);
     }
 
     @Override
-    public T get(int pos) throws ADTException {
+    public synchronized T get(int pos) throws ADTException {
         if(pos >= list.size() || pos < 0) throw new ADTException("position out of range");
         return list.get(pos);
     }
 
     @Override
-    public int size() {
+    public synchronized int size() {
         return list.size();
     }
 
     @Override
-    public List<T> toList() {
+    public synchronized List<T> toList() {
         return List.copyOf(list);
     }
 
