@@ -5,6 +5,7 @@ import interpreter.exceptions.MyException;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.Consumer;
 
 public class MyDictionary<K, V> implements IDictionary<K,V> {
     private final HashMap<K, V> map;
@@ -50,5 +51,17 @@ public class MyDictionary<K, V> implements IDictionary<K,V> {
     @Override
     public String toString() {
         return map.toString();
+    }
+
+    public synchronized IDictionary<K, V> copy() {
+        IDictionary<K, V> newDictionary = new MyDictionary<>();
+        for (Map.Entry<K, V> kvEntry : map.entrySet()) {
+            try {
+                newDictionary.put(kvEntry.getKey(), kvEntry.getValue());
+            } catch (MyException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        return newDictionary;
     }
 }
