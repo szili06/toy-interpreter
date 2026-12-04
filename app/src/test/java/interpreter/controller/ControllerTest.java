@@ -4,8 +4,10 @@ import interpreter.exceptions.ADTException;
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
+import interpreter.model.adt.MyList;
 import interpreter.model.exp.ValueExp;
 import interpreter.model.stmt.IStmt;
+import interpreter.model.stmt.NopStmt;
 import interpreter.model.stmt.PrintStmt;
 import interpreter.model.type.IntType;
 import interpreter.model.type.RefType;
@@ -24,6 +26,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.Ref;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -86,5 +89,34 @@ class ControllerTest {
                 c = log.indexOf("Out:"),
                 d = log.indexOf("FileTable:");
         assertTrue(0 <= a && a < b && b < c && c < d);
+    }
+
+    @Test
+    void removeCompletedPrgOnlyKeepsRunningStates() throws MyException {
+        var state1 = PrgState.of(new NopStmt());
+        var state2 = PrgState.of(new NopStmt());
+        var state3 = PrgState.of(new NopStmt());
+        var prgStateList = new ArrayList<PrgState>();
+        prgStateList.add(state1);
+        prgStateList.add(state2);
+        prgStateList.add(state3);
+
+        var repo = new Repository(state1, dir.resolve("log.txt").toString());
+        repo.setPrgList(prgStateList);
+        var controller = new Controller(repo, false);
+
+        ArrayList<PrgState> testList;
+        testList = new ArrayList<>();
+        testList.add(state1);
+        testList.add(state2);
+        testList.add(state3);
+
+        state1.oneStep();
+
+        testList.remove(state1);
+        List<PrgState> newList = controller.removeCompletedPrg(repo.getPrgList());
+
+        assertTrue(newList.containsAll(testList));
+        assertFalse(newList.contains(state1));
     }
 }
