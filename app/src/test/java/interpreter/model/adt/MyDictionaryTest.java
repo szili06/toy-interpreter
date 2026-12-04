@@ -8,6 +8,9 @@ import interpreter.model.value.IntValue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.concurrent.Executors;
+import java.util.stream.IntStream;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class MyDictionaryTest {
@@ -89,5 +92,14 @@ class MyDictionaryTest {
         assertDoesNotThrow(() -> dict.put("a", new BoolValue(false)));
         assertDoesNotThrow(() -> dict.remove("a"));
         assertThrows(ADTException.class, () -> dict.remove("a"));
+    }
+
+    @Test
+    void testCopyActuallyCopies() throws MyException {
+        dict.put("a", new IntValue(0));
+        var newDict = dict.copy();
+        newDict.update("a", new IntValue(3));
+        assertEquals(new IntValue(3), newDict.lookup("a"));
+        assertEquals(new IntValue(0), dict.lookup("a"));
     }
 }
