@@ -53,7 +53,8 @@ class ControllerTest {
                 Arguments.of(EX6, List.of(new RefValue(1, new IntType()), new RefValue(2, new RefType(new IntType())))), Arguments.of(EX7, List.of(new IntValue(20), new IntValue(25))),
                 Arguments.of(EX8, List.of(new IntValue(20), new IntValue(35))),
                 Arguments.of(EX9, List.of(new IntValue(20))),
-                Arguments.of(EX10, List.of(new IntValue(4), new IntValue(3), new IntValue(2), new IntValue(1), new IntValue(0)))
+                Arguments.of(EX10, List.of(new IntValue(4), new IntValue(3), new IntValue(2), new IntValue(1), new IntValue(0))),
+                Arguments.of(EX11, List.of(new IntValue(10), new IntValue(30), new IntValue(32), new IntValue(30)))
                 );
     }
 
