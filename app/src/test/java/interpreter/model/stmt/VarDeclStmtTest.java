@@ -14,6 +14,8 @@ import interpreter.model.value.IntValue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class VarDeclStmtTest {
@@ -28,7 +30,7 @@ class VarDeclStmtTest {
     @Test
     void testS3() throws MyException {
         var stmt = new VarDeclStmt("a", new IntType());
-        assertDoesNotThrow(() -> stmt.execute(state));
+        assertEquals(Optional.empty(), assertDoesNotThrow(() -> stmt.execute(state)));
         assertTrue(state.getSymTable().isDefined("a"));
         assertEquals(new IntType().defaultValue(), state.getSymTable().lookup("a"));
     }

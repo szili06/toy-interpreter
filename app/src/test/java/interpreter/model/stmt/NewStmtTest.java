@@ -12,6 +12,8 @@ import interpreter.model.value.RefValue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class NewStmtTest {
@@ -28,7 +30,7 @@ class NewStmtTest {
     @Test
     void executeWorks() throws MyException {
         assertDoesNotThrow(() -> (new VarDeclStmt("a", new RefType(new IntType())).execute(state)));
-        assertDoesNotThrow(() -> stmt.execute(state));
+        assertEquals(Optional.empty(), assertDoesNotThrow(() -> stmt.execute(state)));
         assertEquals(new IntValue(2), state.getHeap().get(1));
         assertEquals(new RefValue(1, new IntType()), state.getSymTable().lookup("a"));
     }

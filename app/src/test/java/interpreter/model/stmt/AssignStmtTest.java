@@ -15,6 +15,8 @@ import interpreter.model.value.IntValue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class AssignStmtTest {
@@ -30,7 +32,7 @@ class AssignStmtTest {
     void testS2() throws MyException {
         var stmt = new AssignStmt("a", new ValueExp(new IntValue(3)));
         state.getSymTable().put("a", new IntType().defaultValue());
-        stmt.execute(state);
+        assertEquals(Optional.empty(), stmt.execute(state));
         assertTrue(state.getSymTable().isDefined("a"));
         assertEquals(new IntValue(3), state.getSymTable().lookup("a"));
     }

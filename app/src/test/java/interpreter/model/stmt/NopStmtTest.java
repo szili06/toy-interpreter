@@ -10,6 +10,8 @@ import interpreter.model.value.IntValue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class NopStmtTest {
@@ -23,6 +25,6 @@ class NopStmtTest {
     @Test
     void testS6() {
         var stmt = new NopStmt();
-        assertDoesNotThrow(() -> stmt.execute(state));
+        assertEquals(Optional.empty(), assertDoesNotThrow(() -> stmt.execute(state)));
     }
 }

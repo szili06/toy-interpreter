@@ -13,6 +13,8 @@ import interpreter.model.value.IntValue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class IfStmtTest {
@@ -30,7 +32,7 @@ class IfStmtTest {
         var stmtThen = new VarDeclStmt("a", new IntType());
         var stmtElse = new VarDeclStmt("b", new IntType());
         var stmt = new IfStmt(cond, stmtThen, stmtElse);
-        assertDoesNotThrow(() -> stmt.execute(state));
+        assertEquals(Optional.empty(), assertDoesNotThrow(() -> stmt.execute(state)));
         assertDoesNotThrow(() -> state.getExeStack().pop().execute(state));
         assertTrue(state.getSymTable().isDefined("a"));
         assertFalse(state.getSymTable().isDefined("b"));

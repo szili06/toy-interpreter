@@ -14,6 +14,8 @@ import interpreter.model.value.IntValue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class PrintStmtTest {
@@ -28,7 +30,7 @@ class PrintStmtTest {
     @Test
     void testS4() throws ADTException {
         var stmt = new PrintStmt(new ValueExp(new IntValue(2)));
-        assertDoesNotThrow(() -> stmt.execute(state));
+        assertEquals(Optional.empty(), assertDoesNotThrow(() -> stmt.execute(state)));
         assertEquals(new IntValue(2), state.getOut().get(0));
         var stmt2 = new PrintStmt(new ValueExp(new BoolValue(true)));
         assertDoesNotThrow(() -> stmt2.execute(state));

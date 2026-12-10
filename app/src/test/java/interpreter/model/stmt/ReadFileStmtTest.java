@@ -17,6 +17,8 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class ReadFileStmtTest {
@@ -67,7 +69,7 @@ class ReadFileStmtTest {
         file = new ValueExp(new StringValue(f2.toString()));
 
         new OpenRFileStmt(file).execute(state);
-        assertDoesNotThrow(() -> new ReadFileStmt(file, "x").execute(state));
+        assertEquals(Optional.empty(), assertDoesNotThrow(() -> new ReadFileStmt(file, "x").execute(state)));
         assertThrows(StatementException.class, () -> new ReadFileStmt(file, "x").execute(state));
     }
 

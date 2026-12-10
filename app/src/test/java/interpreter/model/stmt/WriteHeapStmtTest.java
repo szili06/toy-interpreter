@@ -14,6 +14,8 @@ import interpreter.model.value.StringValue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class WriteHeapStmtTest {
@@ -31,7 +33,7 @@ class WriteHeapStmtTest {
         WriteHeapStmt stmt = new WriteHeapStmt("a", new ValueExp(new IntValue(2)));
         assertDoesNotThrow(() -> varDeclStmt.execute(state));
         assertDoesNotThrow(() -> newStmt.execute(state));
-        assertDoesNotThrow(() -> stmt.execute(state));
+        assertEquals(Optional.empty(), assertDoesNotThrow(() -> stmt.execute(state)));
         assertEquals(new IntValue(2), state.getHeap().get(1));
     }
 

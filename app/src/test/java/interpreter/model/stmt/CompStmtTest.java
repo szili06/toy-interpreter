@@ -11,6 +11,8 @@ import interpreter.model.value.IntValue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class CompStmtTest {
@@ -26,7 +28,7 @@ class CompStmtTest {
     void testS1() throws ADTException {
         var left = new AssignStmt("a", new ValueExp(new IntValue(2)));
         var right = new AssignStmt("a", new ValueExp(new IntValue(3)));
-        new CompStmt(left, right).execute(state);
+        assertEquals(Optional.empty(), new CompStmt(left, right).execute(state));
         assertEquals(left, state.getExeStack().pop());
         assertEquals(right, state.getExeStack().pop());
     }

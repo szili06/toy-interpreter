@@ -12,6 +12,8 @@ import org.junit.jupiter.api.io.TempDir;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class CloseRFileStmtTest {
@@ -31,7 +33,7 @@ class CloseRFileStmtTest {
 
     @Test
     void testWorks() {
-        assertDoesNotThrow(() -> new CloseRFileStmt(file).execute(state));
+        assertEquals(Optional.empty(), assertDoesNotThrow(() -> new CloseRFileStmt(file).execute(state)));
         assertFalse(state.getFileTable().isDefined((StringValue) file.eval(state.getSymTable(), state.getHeap())));
     }
 

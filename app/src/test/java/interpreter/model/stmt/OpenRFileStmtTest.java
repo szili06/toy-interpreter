@@ -14,6 +14,8 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class OpenRFileStmtTest {
@@ -33,7 +35,7 @@ class OpenRFileStmtTest {
     void testWorks() {
         IStmt program = new OpenRFileStmt(file);
         var state = PrgState.of(program);
-        assertDoesNotThrow(() -> program.execute(state));
+        assertEquals(Optional.empty(), assertDoesNotThrow(() -> program.execute(state)));
         assertTrue(state.getFileTable().isDefined((StringValue) file.val()));
     }
 

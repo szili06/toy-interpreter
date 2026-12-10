@@ -18,6 +18,8 @@ import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class WhileStmtTest {
@@ -36,7 +38,7 @@ class WhileStmtTest {
     void whileOnFalseWorks() {
         WhileStmt stmt = new WhileStmt(new ValueExp(new BoolValue(false)), new VarDeclStmt("a", new IntType()));
         assertTrue(state.getExeStack().isEmpty());
-        assertDoesNotThrow(() -> stmt.execute(state));
+        assertEquals(Optional.empty(), assertDoesNotThrow(() -> stmt.execute(state)));
         assertTrue(state.getExeStack().isEmpty());
     }
 
