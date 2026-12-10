@@ -28,4 +28,12 @@ class PrgStateTest {
         assertDoesNotThrow(state::oneStep);
         assertThrows(StatementException.class, state::oneStep);
     }
+
+    @Test
+    void isNotCompletedOnlyWhileExeStackNotEmpty() {
+        PrgState state = PrgState.of(new NopStmt());
+        assertTrue(state.isNotCompleted());
+        assertDoesNotThrow(state::oneStep);
+        assertFalse(state.isNotCompleted());
+    }
 }
