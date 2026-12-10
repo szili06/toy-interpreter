@@ -6,9 +6,9 @@ import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
 import interpreter.model.adt.MyList;
 import interpreter.model.exp.ValueExp;
-import interpreter.model.stmt.IStmt;
-import interpreter.model.stmt.NopStmt;
-import interpreter.model.stmt.PrintStmt;
+import interpreter.model.exp.ReadHeapExp;
+import interpreter.model.exp.VarExp;
+import interpreter.model.stmt.*;
 import interpreter.model.type.IntType;
 import interpreter.model.type.RefType;
 import interpreter.model.value.IValue;
@@ -119,5 +119,19 @@ class ControllerTest {
 
         assertTrue(newList.containsAll(testList));
         assertFalse(newList.contains(state1));
+    }
+
+    @Test
+    void gcKeepsLocationReachableOnlyFromChild() throws MyException, InterruptedException {
+        // Ref int a; new(a, 5); fork(nop; nop; print(rH(a))); new(a, 7); nop; nop; nop
+        IStmt child = new CompStmt(new NopStmt(),
+                new CompStmt(new NopStmt(), new PrintStmt(new ReadHeapExp(new VarExp("a")))));
+        IStmt program = new CompStmt(new VarDeclStmt("a", new RefType(new IntType())),
+                new CompStmt(new NewStmt("a", new ValueExp(new IntValue(5))),
+                new CompStmt(new ForkStmt(child),
+                new CompStmt(new NewStmt("a", new ValueExp(new IntValue(7))),
+                new CompStmt(new NopStmt(), new CompStmt(new NopStmt(), new NopStmt()))))));
+        PrgState state = run(program);
+        assertEquals(List.of(new IntValue(5)), state.getOut().toList());
     }
 }
