@@ -24,12 +24,12 @@ public class Repository implements IRepository {
 
     @Override
     public List<PrgState> getPrgList() {
-        return List.copyOf(prgStateList);
+        return new ArrayList<>(prgStateList);
     }
 
     @Override
     public void setPrgList(List<PrgState> prgList) {
-        this.prgStateList  = prgList;
+        this.prgStateList  = new ArrayList<>(prgList);
     }
 
     @Override
