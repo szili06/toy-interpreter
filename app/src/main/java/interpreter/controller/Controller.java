@@ -21,6 +21,7 @@ public class Controller {
     private final IRepository repo;
     private boolean displayFlag;
     private ExecutorService executor;
+    private final List<Runnable> listeners = new CopyOnWriteArrayList<>();
 
     public Controller(IRepository repo, boolean displayFlag) {
         this.repo = repo;
@@ -59,6 +60,7 @@ public class Controller {
                 display(prg);
         };
         repo.setPrgList(prgList);
+        listeners.forEach(Runnable::run);
     }
 
     public void allStep() throws MyException, InterruptedException {
@@ -124,4 +126,6 @@ public class Controller {
             executor = null;
         }
     }
+
+    public void addChangeListener(Runnable listener) { listeners.add(listener); }
 }
