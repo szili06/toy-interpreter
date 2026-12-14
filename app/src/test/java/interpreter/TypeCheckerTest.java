@@ -23,7 +23,9 @@ class TypeCheckerTest {
     private static IDictionary<String, IType> emptyEnv() { return new MyDictionary<>(); }
     @Test
     void allExamplesAreWellTyped() {
-        var programs = List.of(Examples.EX1, Examples.EX4, Examples.EX9, Examples.EX11);
+        var programs = List.of(Examples.EX1, Examples.EX2, Examples.EX3,
+                Examples.EX4, Examples.EX5, Examples.EX6, Examples.EX7, Examples.EX8,
+                Examples.EX9, Examples.EX10, Examples.EX11);
         for (IStmt program : programs)
             assertDoesNotThrow(() -> program.typecheck(emptyEnv()));
     }
