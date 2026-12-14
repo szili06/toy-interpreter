@@ -2,10 +2,14 @@ package interpreter.model.stmt;
 
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
+import interpreter.exceptions.TypeCheckException;
 import interpreter.model.PrgState;
+import interpreter.model.adt.MyDictionary;
 import interpreter.model.exp.ValueExp;
+import interpreter.model.type.IType;
 import interpreter.model.type.IntType;
 import interpreter.model.type.StringType;
+import interpreter.model.value.BoolValue;
 import interpreter.model.value.IntValue;
 import interpreter.model.value.StringValue;
 import org.junit.jupiter.api.BeforeEach;
@@ -71,6 +75,34 @@ class ReadFileStmtTest {
         new OpenRFileStmt(file).execute(state);
         assertEquals(Optional.empty(), assertDoesNotThrow(() -> new ReadFileStmt(file, "x").execute(state)));
         assertThrows(StatementException.class, () -> new ReadFileStmt(file, "x").execute(state));
+    }
+
+    @Test
+    void testTypeCheckerOnNonStringFilenameThrows() {
+        var stmt = new ReadFileStmt(new ValueExp(new BoolValue(true)), "a");
+        assertThrows(TypeCheckException.class, () -> stmt.typecheck(new MyDictionary<>()));
+    }
+
+    @Test
+    void testTypeCheckerOnUndefinedVariableThrows() {
+        var stmt = new ReadFileStmt(new ValueExp(new BoolValue(true)), "a");
+        assertThrows(MyException.class, () -> stmt.typecheck(new MyDictionary<>()));
+    }
+
+    @Test
+    void testTypeCheckerOnNonIntVariableThrows() throws MyException {
+        var stmt = new ReadFileStmt(new ValueExp(new StringValue("aaa")), "a");
+        var typeEnv = new MyDictionary<String, IType>();
+        typeEnv.put("a", new StringType());
+        assertThrows(TypeCheckException.class, () -> stmt.typecheck(typeEnv));
+    }
+
+    @Test
+    void testTypeCheckerWorks() throws MyException {
+        var stmt = new ReadFileStmt(new ValueExp(new StringValue("aaa")), "a");
+        var typeEnv = new MyDictionary<String, IType>();
+        typeEnv.put("a", new IntType());
+        assertDoesNotThrow(() -> stmt.typecheck(typeEnv));
     }
 
 }
