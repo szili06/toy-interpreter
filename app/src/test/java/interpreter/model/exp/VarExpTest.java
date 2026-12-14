@@ -2,8 +2,12 @@ package interpreter.model.exp;
 
 import interpreter.exceptions.ExpressionException;
 import interpreter.exceptions.MyException;
+import interpreter.exceptions.TypeCheckException;
+import interpreter.model.adt.IDictionary;
 import interpreter.model.adt.MyDictionary;
 import interpreter.model.adt.MyHeap;
+import interpreter.model.type.IType;
+import interpreter.model.type.IntType;
 import interpreter.model.value.BoolValue;
 import interpreter.model.value.IValue;
 import interpreter.model.value.IntValue;
@@ -35,6 +39,22 @@ class VarExpTest {
     @Test
     void undefinedVariableThrows() {
         assertThrows(ExpressionException.class, () -> new VarExp("c").eval(symTable, heap));
+    }
+
+    @Test
+    void testTypeCheckerThrowsIfVariableIsUndefined() {
+        var exp = new VarExp("x");
+        var typeEnv = new MyDictionary<String, IType>();
+        assertThrows(TypeCheckException.class, () -> exp.typecheck(typeEnv));
+    }
+
+    @Test
+    void testTypeCheckerReturnsVariableTypeOnSuccess() throws MyException {
+        var exp = new VarExp("x");
+        var typeEnv = new MyDictionary<String, IType>();
+        typeEnv.put("x", new IntType());
+        var returnType = exp.typecheck(typeEnv);
+        assertEquals(new IntType(), returnType);
     }
 
 }
