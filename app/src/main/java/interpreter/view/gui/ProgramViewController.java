@@ -54,6 +54,8 @@ public class ProgramViewController {
                 prgStateIds.getSelectionModel().select(selected);
             else
                 prgStateIds.getSelectionModel().selectFirst();
+
+            showState(prgStateIds.getSelectionModel().getSelectedItem());
         }
     }
 
