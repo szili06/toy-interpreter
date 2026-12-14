@@ -2,8 +2,12 @@ package interpreter.model.exp;
 
 import interpreter.exceptions.ExpressionException;
 import interpreter.exceptions.MyException;
+import interpreter.exceptions.TypeCheckException;
 import interpreter.model.adt.MyDictionary;
 import interpreter.model.adt.MyHeap;
+import interpreter.model.type.BoolType;
+import interpreter.model.type.IType;
+import interpreter.model.type.IntType;
 import interpreter.model.value.BoolValue;
 import interpreter.model.value.IntValue;
 import org.junit.jupiter.api.Test;
@@ -69,5 +73,26 @@ class RelationalExpTest {
         assertThrows(ExpressionException.class, () -> exp1.eval(new MyDictionary<>(), new MyHeap()) );
         var exp2 = new RelationalExp(new ValueExp(new BoolValue(true)), new ValueExp(new IntValue(10)), RelOp.EQ);
         assertThrows(ExpressionException.class, () -> exp2.eval(new MyDictionary<>(), new MyHeap()));
+    }
+
+    @Test
+    void testTypeCheckerThrowsIfLeftOperandNotInteger() {
+        var exp = new RelationalExp(new ValueExp(new BoolValue(false)), new ValueExp(new IntValue(1)), RelOp.GT);
+
+        assertThrows(TypeCheckException.class, () -> exp.typecheck(new MyDictionary<>()));
+    }
+
+    @Test
+    void testTypeCheckerThrowsIfRightOperandNotInteger() {
+        var exp = new RelationalExp(new ValueExp(new IntValue(1)), new ValueExp(new BoolValue(false)), RelOp.GT);
+
+        assertThrows(TypeCheckException.class, () -> exp.typecheck(new MyDictionary<>()));
+    }
+
+    @Test
+    void testTypeCheckerReturnsTypeBoolOnSuccess () throws MyException {
+        var exp = new RelationalExp(new ValueExp(new IntValue(1)), new ValueExp(new IntValue(2)), RelOp.LT);
+        IType expType = exp.typecheck(new MyDictionary<>());
+        assertEquals(new BoolType(), expType);
     }
 }
