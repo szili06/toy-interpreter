@@ -20,11 +20,7 @@ public record PrintStmt(IExp exp) implements IStmt {
 
     @Override
     public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv) throws MyException {
-        IType printableType = exp.typecheck(typeEnv);
-
-        if (!printableType.equals(new StringType())) {
-            throw new TypeCheckException("Printable of " + this + " not a string");
-        }
+        exp.typecheck(typeEnv);
         return typeEnv;
     }
 

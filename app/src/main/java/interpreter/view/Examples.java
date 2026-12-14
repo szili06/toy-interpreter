@@ -117,4 +117,12 @@ public class Examples {
                                                     new CompStmt(new PrintStmt(new VarExp("v")),
                                                             new PrintStmt(new ReadHeapExp(new VarExp("a")))))))));
 
+
+    public static final IStmt EX12 =
+            new CompStmt(new VarDeclStmt("v", new IntType()),
+                new AssignStmt("v", new ValueExp(new BoolValue(true))));
+
+    public static final IStmt EX13 =
+            new CompStmt(new VarDeclStmt("v", new RefType(new IntType())),
+                    new NewStmt("v", new ValueExp(new BoolValue(true))));
 }
