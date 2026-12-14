@@ -1,8 +1,11 @@
 package interpreter.model.stmt;
 
 import interpreter.exceptions.StatementException;
+import interpreter.exceptions.TypeCheckException;
 import interpreter.model.PrgState;
+import interpreter.model.adt.MyDictionary;
 import interpreter.model.exp.ValueExp;
+import interpreter.model.value.BoolValue;
 import interpreter.model.value.IntValue;
 import interpreter.model.value.StringValue;
 import org.junit.jupiter.api.BeforeEach;
@@ -45,5 +48,17 @@ class CloseRFileStmtTest {
     @Test
     void assertFileNotInFileTableThrows() {
         assertThrows(StatementException.class, () -> new CloseRFileStmt(new ValueExp(new StringValue("nonexistingfile.txt"))).execute(state));
+    }
+
+    @Test
+    void testTypeCheckerOnNonStringFilenameThrows() {
+        var stmt = new CloseRFileStmt(new ValueExp(new BoolValue(true)));
+        assertThrows(TypeCheckException.class, () -> stmt.typecheck(new MyDictionary<>()));
+    }
+
+    @Test
+    void testTypeCheckerWorks() {
+        var stmt = new CloseRFileStmt(new ValueExp(new StringValue("aaa")));
+        assertDoesNotThrow(() -> stmt.typecheck(new MyDictionary<>()));
     }
 }
