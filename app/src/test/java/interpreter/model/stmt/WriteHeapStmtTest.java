@@ -3,11 +3,11 @@ package interpreter.model.stmt;
 import interpreter.exceptions.ADTException;
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
+import interpreter.exceptions.TypeCheckException;
 import interpreter.model.PrgState;
+import interpreter.model.adt.MyDictionary;
 import interpreter.model.exp.ValueExp;
-import interpreter.model.type.IntType;
-import interpreter.model.type.RefType;
-import interpreter.model.type.StringType;
+import interpreter.model.type.*;
 import interpreter.model.value.IntValue;
 import interpreter.model.value.RefValue;
 import interpreter.model.value.StringValue;
@@ -59,5 +59,27 @@ class WriteHeapStmtTest {
         assertDoesNotThrow(() -> varDeclStmt.execute(state));
         assertDoesNotThrow(() -> newStmt.execute(state));
         assertThrows(StatementException.class, () -> stmt.execute(state));
+    }
+
+    @Test
+    void testTypeCheckerThrowsOnUndefinedReference() {
+        var exp = new WriteHeapStmt("x", new ValueExp(new IntValue(2)));
+        assertThrows(TypeCheckException.class, () -> exp.typecheck(new MyDictionary<>()));
+    }
+
+    @Test
+    void testTypeCheckerThrowsIfReferencesInnerTypeAndExpressionTypeDontMatch() throws MyException {
+        var exp = new WriteHeapStmt("x", new ValueExp(new IntValue(2)));
+        var typeEnv = new MyDictionary<String, IType>();
+        typeEnv.put("x", new RefType(new BoolType()));
+        assertThrows(TypeCheckException.class, () -> exp.typecheck(typeEnv));
+    }
+
+    @Test
+    void testTypeCheckerWorks() throws MyException {
+        var exp = new WriteHeapStmt("x", new ValueExp(new IntValue(2)));
+        var typeEnv = new MyDictionary<String, IType>();
+        typeEnv.put("x", new RefType(new IntType()));
+        assertDoesNotThrow(() -> exp.typecheck(typeEnv));
     }
 }
