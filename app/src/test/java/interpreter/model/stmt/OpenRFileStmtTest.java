@@ -1,7 +1,9 @@
 package interpreter.model.stmt;
 
 import interpreter.exceptions.StatementException;
+import interpreter.exceptions.TypeCheckException;
 import interpreter.model.PrgState;
+import interpreter.model.adt.MyDictionary;
 import interpreter.model.exp.ValueExp;
 import interpreter.model.value.BoolValue;
 import interpreter.model.value.StringValue;
@@ -60,5 +62,17 @@ class OpenRFileStmtTest {
         IStmt program = new OpenRFileStmt(new ValueExp(new StringValue("nonexisitingfile.txt")));
         var state = PrgState.of(program);
         assertThrows(StatementException.class, ()-> program.execute(state));
+    }
+
+    @Test
+    void testTypeCheckerOnNonStringFilenameThrows() {
+        var stmt = new OpenRFileStmt(new ValueExp(new BoolValue(true)));
+        assertThrows(TypeCheckException.class, () -> stmt.typecheck(new MyDictionary<>()));
+    }
+
+    @Test
+    void testTypeCheckerWorks() {
+        var stmt = new OpenRFileStmt(new ValueExp(new StringValue("aaa")));
+        assertDoesNotThrow(() -> stmt.typecheck(new MyDictionary<>()));
     }
 }
