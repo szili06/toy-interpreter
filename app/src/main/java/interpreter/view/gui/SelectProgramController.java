@@ -17,6 +17,7 @@ import javafx.scene.control.ListView;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.Objects;
 
 public class SelectProgramController {
     @FXML
@@ -63,7 +64,9 @@ public class SelectProgramController {
         // fills the views
         Stage stage = new Stage();
         stage.setTitle(title);
-        stage.setScene(new Scene(root));
+        Scene scene = new Scene(root);
+        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/style.css")).toExternalForm());
+        stage.setScene(scene);
         stage.setOnHidden(e -> controller.shutdown());
         stage.show();
     }
