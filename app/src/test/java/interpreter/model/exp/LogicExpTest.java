@@ -2,8 +2,12 @@ package interpreter.model.exp;
 
 import interpreter.exceptions.ExpressionException;
 import interpreter.exceptions.MyException;
+import interpreter.exceptions.TypeCheckException;
 import interpreter.model.adt.MyDictionary;
 import interpreter.model.adt.MyHeap;
+import interpreter.model.type.BoolType;
+import interpreter.model.type.IType;
+import interpreter.model.type.IntType;
 import interpreter.model.value.BoolValue;
 import interpreter.model.value.IValue;
 import interpreter.model.value.IntValue;
@@ -42,5 +46,26 @@ class LogicExpTest {
     void nonboolOperandThrows() {
         assertThrows(ExpressionException.class, () -> new LogicExp(LogicOp.AND, new ValueExp(new IntValue(5)), new ValueExp(new BoolValue(true))).eval(symTable, heap));
         assertThrows(ExpressionException.class, () -> new LogicExp(LogicOp.AND, new ValueExp(new BoolValue(true)), new ValueExp(new IntValue(5))).eval(symTable, heap));
+    }
+
+    @Test
+    void testTypeCheckerThrowsIfRightOperandNotBoolean() {
+        var exp = new LogicExp(LogicOp.AND, new ValueExp(new BoolValue(false)), new ValueExp(new IntValue(1)));
+
+        assertThrows(TypeCheckException.class, () -> exp.typecheck(new MyDictionary<>()));
+    }
+
+    @Test
+    void testTypeCheckerThrowsIfLeftOperandNotBoolean() {
+        var exp = new LogicExp(LogicOp.AND, new ValueExp(new IntValue(1)), new ValueExp(new BoolValue(false)));
+
+        assertThrows(TypeCheckException.class, () -> exp.typecheck(new MyDictionary<>()));
+    }
+
+    @Test
+    void testTypeCheckerReturnsTypeBooleanOnSuccess () throws MyException {
+        var exp = new LogicExp(LogicOp.AND, new ValueExp(new BoolValue(true)), new ValueExp(new BoolValue(true)));
+        IType expType = exp.typecheck(new MyDictionary<>());
+        assertEquals(new BoolType(), expType);
     }
 }
