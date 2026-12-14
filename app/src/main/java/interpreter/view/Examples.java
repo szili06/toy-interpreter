@@ -11,6 +11,8 @@ import interpreter.model.value.IntValue;
 import interpreter.model.value.StringValue;
 
 import java.nio.file.ProviderNotFoundException;
+import java.util.Collection;
+import java.util.List;
 
 public class Examples {
     public static IStmt EX1 = new CompStmt(new VarDeclStmt("v", new IntType()),
@@ -125,4 +127,10 @@ public class Examples {
     public static final IStmt EX13 =
             new CompStmt(new VarDeclStmt("v", new RefType(new IntType())),
                     new NewStmt("v", new ValueExp(new BoolValue(true))));
+
+    public static Collection<? extends IStmt> all() {
+        return List.of(Examples.EX1, Examples.EX2, Examples.EX3,
+                Examples.EX4, Examples.EX5, Examples.EX6, Examples.EX7, Examples.EX8,
+                Examples.EX9, Examples.EX10, Examples.EX11, Examples.EX12, Examples.EX13);
+    }
 }

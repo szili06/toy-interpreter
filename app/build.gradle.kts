@@ -8,8 +8,13 @@
 import org.gradle.api.tasks.JavaExec
 
 plugins {
-    // Apply the application plugin to add support for building a CLI application in Java.
     application
+    id("org.openjfx.javafxplugin") version "0.1.0"
+    // new
+}
+javafx {
+    version = "25"
+    modules = listOf("javafx.controls", "javafx.fxml")
 }
 
 repositories {
@@ -30,9 +35,9 @@ java {
     }
 }
 
+// new
 application {
-    // Define the main class for the application.
-    mainClass = "interpreter.Main"
+    mainClass = "interpreter.view.gui.GuiMain"
 }
 
 tasks.named<JavaExec>("run") {
@@ -43,4 +48,13 @@ tasks.named<JavaExec>("run") {
 tasks.named<Test>("test") {
     // Use JUnit Platform for unit tests.
     useJUnitPlatform()
+}
+
+// the GUI starts by default
+// the text menu of A3–A6 stays available: ./gradlew runText
+tasks.register<JavaExec>("runText") {
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass = "interpreter.Main"
+    standardInput = System.`in`
+    workingDir = rootDir
 }
