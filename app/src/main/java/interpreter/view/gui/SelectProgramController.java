@@ -64,9 +64,7 @@ public class SelectProgramController {
         // fills the views
         Stage stage = new Stage();
         stage.setTitle(title);
-        Scene scene = new Scene(root);
-        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/style.css")).toExternalForm());
-        stage.setScene(scene);
+        stage.setScene(new Scene(root));
         stage.setOnHidden(e -> controller.shutdown());
         stage.show();
     }

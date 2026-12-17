@@ -1,5 +1,6 @@
 package interpreter.view.gui;
 
+import com.sun.javafx.css.StyleManager;
 import javafx.application.Application;
 
 public final class GuiMain {
